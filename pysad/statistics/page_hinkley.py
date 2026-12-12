@@ -51,6 +51,16 @@ class PageHinkleyMeter(BaseStatistic):
         g_plus (float): The upward cumulative sum (always non-negative).
         g_minus (float): The downward cumulative sum (always non-positive).
         drift_detected (bool): Whether the last update detected a drift.
+
+    Examples:
+        >>> from pysad.statistics import PageHinkleyMeter
+        >>> meter = PageHinkleyMeter()
+        >>> for value in [1.0, 2.0, 3.0]:
+        ...     _ = meter.update(value)
+        >>> meter.get()
+        1.5
+        >>> meter.drift_detected
+        False
     """
 
     __slots__ = (
